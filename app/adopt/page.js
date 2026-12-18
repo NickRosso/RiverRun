@@ -1,24 +1,42 @@
+import Image from "next/image";
 import Script from "next/script";
+import Icon from "../site-icon";
 
 export default function Adopt() {
   return (
     <>
-      <h2>Adopt a Pet</h2>
+      <section id="applications" className="mast">
+        <div className="wrap mast-inner">
+          <div>
+            <p className="eyebrow">Shelterluv applications</p>
+            <h1>Adopt a pet</h1>
+            <p>
+              Browse available pets below. Ready to apply? Choose the application
+              for your pet. Each form opens in a new tab on Shelterluv.
+            </p>
+            <div className="actions">
+              <a className="button"
+                href="https://new.shelterluv.com/matchme/adopt/TXRR/Dog"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Dog adoption application <Icon name="external" size={18} />
+              </a>
+              <a className="button"
+                href="https://new.shelterluv.com/matchme/adopt/TXRR/Cat"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Cat adoption application <Icon name="external" size={18} />
+              </a>
+            </div>
+          </div>
+          <Image src="/images/puppies.jpg" alt="Two River Run puppies snuggled together"
+            width={867} height={866} sizes="(max-width: 900px) 0px, 220px" />
+        </div>
+      </section>
 
-      <p>
-        Select a pet to see photos, read their story, and ask us about
-        adopting them on Petfinder.
-      </p>
-
-      <div
-        style={{
-          marginTop: "2rem",
-          padding: "clamp(0.5rem, 3vw, 2rem)",
-          background: "var(--cream)",
-          borderRadius: "10px",
-          textAlign: "center",
-        }}
-      >
+      <div className="wrap listings">
         <Script src="https://www.petfinder.com/pet-scroller.bundle.js" />
         <pet-scroller
           s3Url="https://dbw3zep4prcju.cloudfront.net/"
@@ -35,28 +53,26 @@ export default function Adopt() {
           href="https://www.petfinder.com/member/us/tx/lampasas/river-run-ranch-and-animal-rescue-tx2892/"
           target="_blank"
           rel="noopener noreferrer"
-          style={{
-            display: "inline-block",
-            marginTop: "1rem",
-            background: "var(--green-dark)",
-            color: "var(--cream)",
-            padding: "1rem 1.5rem",
-            borderRadius: "8px",
-            fontSize: "1.1rem",
-          }}
+          className="button outline"
         >
           Browse Pets on Petfinder
         </a>
       </div>
 
-      <section style={{ marginTop: "2rem" }}>
-        <h3>Adoption Process</h3>
-        <ul>
-          <li>Choose a pet and open their Petfinder profile</li>
-          <li>Select “Start Your Inquiry” to get in touch with us</li>
-          <li>Our team will guide you through the adoption application</li>
-          <li>Meet your potential new family member</li>
-        </ul>
+      <section className="wrap process">
+        <h2>How to adopt</h2>
+        <ol>
+          <li>Open a pet’s profile on Petfinder to read their story.</li>
+          <li>
+            Complete the <a href="#applications">dog or cat application</a> on
+            Shelterluv.
+          </li>
+          <li>Our team will review your application and follow up about next steps.</li>
+        </ol>
+        <p>
+          Have a question about a pet? Select “Start Your Inquiry” on their
+          Petfinder profile or <a href="/contact">contact us</a>.
+        </p>
       </section>
     </>
   );
