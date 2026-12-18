@@ -1,53 +1,49 @@
+import Image from "next/image";
+import Icon from "../site-icon";
+import Support, { facebookUrl, instagramUrl } from "../support";
+
 export default function Contact() {
   return (
     <>
-      <h2>Contact Us</h2>
-      <p>Phone: (847) 533-1110</p>
-      <p>Email: riverrunanimalrescue@gmail.com</p>
-      <h3>Shelters in:</h3>
-      <ul>
-        <li>
-            Granite Shoals, TX 
-        </li>
-        <li>
-            Horseshoe Bay, TX
-        </li>
-        <li>
-            Lampasas, TX
-        </li>
-        <li>
-            Marble Falls, TX
-        </li>
-        <li>
-            Kingsland, TX
-        </li>
-      </ul>
-      <h3>See Us In Action</h3>
-      <ul>
-        <li>
-          <a href="https://www.facebook.com/riverrunranchrescue" target="_blank">
-            Facebook
-          </a>
-        </li>
-        <li>
-          <a href=" https://www.instagram.com/riverrunranchandanimalrescue/" target="_blank">
-            Instagram
-          </a>
-        </li>
-      </ul>
-      <h3>Help Our Cause With A Donation</h3>
-      <ul>
-        <li>
-          <a href="https://venmo.com/u/Riverrunanimalrescue?fbclid=IwY2xjawO1eRZleHRuA2FlbQIxMABicmlkETF4UVBKTmpGYmppalRsTU9qc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHutIzFURWi3FJcXLhfcP1AFZse1sIZn2Vh2m8RGo8oZ6KNquI1rRRv9yCqDq_aem_reELR4SnPl4C64oUw8_E1Q" target="_blank">
-            Venmo
-          </a>
-        </li>
-        <li>
-          <a href="https://www.amazon.com/hz/wishlist/ls/2CW2P9ZJ2VJ4I?ref_=wl_share&fbclid=IwY2xjawO1eQlleHRuA2FlbQIxMABicmlkETF4UVBKTmpGYmppalRsTU9qc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHsTY5VHiLkQhdBIXJLuhwgBqjRD2ZOJ76O1M27RrP9lQ1GlxbUo8LuVrwb0Y_aem_vdBZuFKX7LdEjASzD21hMQ" target="_blank">
-            Amazon Wishlist
-          </a>
-        </li>
-      </ul>
+      <section className="mast">
+        <div className="wrap mast-inner">
+          <div>
+            <p className="eyebrow">Contact River Run</p>
+            <h1>Get in touch</h1>
+            <p>Questions about a pet, fostering, or helping out? Call or email our rescue team.</p>
+            <div className="contact-links">
+              <a href="tel:+18475331110">(847) 533-1110</a>
+              <a href="mailto:riverrunanimalrescue@gmail.com">riverrunanimalrescue@gmail.com</a>
+            </div>
+          </div>
+          <Image src="/images/desiree.jpg" alt="Desiree, a River Run rescue dog" width={888} height={1318}
+            sizes="(max-width: 760px) 120px, 220px" />
+        </div>
+      </section>
+      <div className="wrap split community">
+        <div className="contact-info">
+          <section id="foster">
+            <h2>Interested in fostering?</h2>
+            <p>
+              Tell us where you live and whether you’re interested in caring
+              for puppies or kittens. Ask our team about current needs and
+              what’s involved.
+            </p>
+            <a className="button" href="mailto:riverrunanimalrescue@gmail.com?subject=Fostering%20with%20River%20Run">
+              Email us about fostering <Icon name="arrow" />
+            </a>
+          </section>
+          <section>
+            <h2>Where we work</h2>
+            <p>We serve Granite Shoals, Horseshoe Bay, Lampasas, Marble Falls, and Kingsland, Texas.</p>
+          </section>
+          <div className="actions">
+            <a className="text-link" href={facebookUrl}>Facebook <Icon name="external" /></a>
+            <a className="text-link" href={instagramUrl}>Instagram <Icon name="external" /></a>
+          </div>
+        </div>
+        <Support />
+      </div>
     </>
   );
 }
